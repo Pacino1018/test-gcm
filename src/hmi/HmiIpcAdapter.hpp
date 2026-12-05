@@ -1,0 +1,14 @@
+#pragma once
+
+#include "ac/dto/AirConditioningState.hpp"
+#include "ac/dto/ControlConfirmation.hpp"
+#include "ac/dto/ControlRequest.hpp"
+
+namespace ac {
+class HmiIpcAdapter {
+public:
+    static bool isTimeout(const ControlConfirmation& confirmation,
+                          std::uint64_t now,
+                          std::uint64_t timeout_ms) noexcept;
+};
+}

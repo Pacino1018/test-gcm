@@ -1,0 +1,6 @@
+{
+  "tool": "CANoe",
+  "transport": "CAN FD",
+  "dbc_format": "Vector DBC",
+  "timeout_ms": 500
+}

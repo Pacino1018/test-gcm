@@ -1,0 +1,5 @@
+{
+  "standard": "MISRA C++ 2023",
+  "safety_level": "ASIL-B",
+  "language": "c++17"
+}
