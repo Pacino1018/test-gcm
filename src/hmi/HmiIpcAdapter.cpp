@@ -7,4 +7,18 @@ bool HmiIpcAdapter::isTimeout(const ControlConfirmation& confirmation,
     return confirmation.status == ConfirmationStatus::Pending &&
            now > timeout_ms;
 }
+
+HmiRequestStatus HmiIpcAdapter::makeRequestStatus(
+    const ControlConfirmation& confirmation) noexcept {
+    HmiRequestStatus status;
+    status.confirmation = confirmation;
+    return status;
+}
+
+HmiStateChanged HmiIpcAdapter::makeStateChanged(
+    const AirConditioningState& state) noexcept {
+    HmiStateChanged notification;
+    notification.state = state;
+    return notification;
+}
 }

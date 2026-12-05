@@ -13,6 +13,7 @@ public:
     bool enterManual() noexcept;
     bool enterEco() noexcept;
     bool enterFaultDegraded() noexcept;
+    bool confirmRecovery(OperatingMode recovery_mode) noexcept;
     OperatingMode mode() const noexcept;
     AirConditioningState& state() noexcept;
 

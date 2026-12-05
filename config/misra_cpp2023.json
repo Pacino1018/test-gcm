@@ -1,5 +1,9 @@
 {
   "standard": "MISRA C++ 2023",
   "safety_level": "ASIL-B",
-  "language": "c++17"
+  "language": "c++17",
+  "analyzer": "clang-tidy",
+  "scope": ["src/ac", "src/autosar", "src/hmi"],
+  "evidence_output": "build/misra/cpp2023-report.txt",
+  "required_status": "pass"
 }

@@ -1,0 +1,6 @@
+{
+  "script": "misra.py",
+  "args": [
+    "--rule-texts=C:/work_pengyj/my-project/config/misra/misra_rule_texts.txt"
+  ]
+}

@@ -27,6 +27,9 @@ add_library(ac_control
     src/autosar/can/CompressorFeedbackAdapter.cpp
     src/autosar/can/CompressorCommandAdapter.cpp
     src/autosar/dcm/DtcReporter.cpp
+    src/autosar/can/BcmRecirculationAdapter.cpp
+    src/autosar/nvm/NvmPreferenceBlock.cpp
+    src/autosar/ac_swc/RteAcService.cpp
 )
 target_include_directories(ac_control PUBLIC src)
 
@@ -39,6 +42,25 @@ add_executable(ac_control_tests
     tests/unit/ac/NvmPreferenceTest.cpp
     tests/unit/ac/RequestPriorityTest.cpp
     tests/unit/hmi/HmiIpcContractTest.cpp
+    tests/unit/ac/FaultDegradationTest.cpp
+    tests/unit/ac/DtcStateTest.cpp
+    tests/unit/ac/IndependentFaultTest.cpp
+    tests/unit/ac/BcmRecirculationTest.cpp
+    tests/unit/ac/BoundaryOperationTest.cpp
 )
 target_link_libraries(ac_control_tests PRIVATE ac_control GTest::gtest_main)
 add_test(NAME ac_control_tests COMMAND ac_control_tests)
+
+find_program(MISRA_ANALYZER NAMES clang-tidy clang-tidy.exe)
+if(MISRA_ANALYZER)
+    add_custom_target(misra_cpp2023
+        COMMAND ${MISRA_ANALYZER} -p build src/ac/*.cpp src/autosar/*.cpp src/hmi/*.cpp
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+        COMMENT "Run MISRA C++ 2023-oriented clang-tidy analysis"
+    )
+else()
+    add_custom_target(misra_cpp2023
+        COMMAND ${CMAKE_COMMAND} -E echo "clang-tidy is unavailable"
+        COMMENT "MISRA analyzer unavailable"
+    )
+endif()

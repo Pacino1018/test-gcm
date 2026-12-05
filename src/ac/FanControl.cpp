@@ -27,4 +27,18 @@ ControlConfirmation FanControl::set(
     confirmation.status = ConfirmationStatus::Confirmed;
     return confirmation;
 }
+
+ControlConfirmation FanControl::increment(
+    AirConditioningState& state,
+    std::uint64_t sequence) noexcept {
+    const int next = state.fan_level >= 5 ? 5 : state.fan_level + 1;
+    return set(state, next, sequence);
+}
+
+ControlConfirmation FanControl::decrement(
+    AirConditioningState& state,
+    std::uint64_t sequence) noexcept {
+    const int next = state.fan_level <= 0 ? 0 : state.fan_level - 1;
+    return set(state, next, sequence);
+}
 }

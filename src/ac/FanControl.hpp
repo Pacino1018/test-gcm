@@ -8,5 +8,9 @@ class FanControl {
 public:
     static ControlConfirmation set(AirConditioningState& state, int value,
                                    std::uint64_t sequence) noexcept;
+    static ControlConfirmation increment(AirConditioningState& state,
+                                         std::uint64_t sequence) noexcept;
+    static ControlConfirmation decrement(AirConditioningState& state,
+                                         std::uint64_t sequence) noexcept;
 };
 }

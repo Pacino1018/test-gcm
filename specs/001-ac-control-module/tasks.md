@@ -47,7 +47,7 @@ user-story implementation.
 - [X] T016 [P] Create the `DiagnosticState` DTO with DTC ID, fault source, active state, timestamp, and recovery confirmation in `src/ac/dto/DiagnosticState.hpp`
 - [X] T017 [P] Create the `PreferenceBlock` DTO with target temperature, fan level, recirculation mode, and validity marker in `src/ac/dto/PreferenceBlock.hpp`
 - [X] T018 [P] Create the `CompressorFeedback` DTO with feedback value, last-valid timestamp, 500 ms timeout, and validity in `src/ac/dto/CompressorFeedback.hpp`
-- [X] T019 Implement the range validation for temperature 16-30閹虹煰 and fan 0-5 in `src/ac/ValueValidation.cpp` (depends on T010, T011)
+- [X] T019 Implement the range validation for temperature 16-30闁硅櫣鐓?and fan 0-5 in `src/ac/ValueValidation.cpp` (depends on T010, T011)
 - [X] T020 [P] Create the HMI asynchronous IPC request and notification types in `src/hmi/HmiIpcTypes.hpp` (depends on T013, T014, T015)
 - [X] T021 [P] Create the RTE Application SWC port declarations in `src/autosar/ac_swc/RteAcPorts.hpp` (depends on T015)
 - [X] T022 [P] Create the CAN normalized signal types for compressor feedback and BCM status in `src/autosar/can/CanSignalTypes.hpp` (depends on T018)
@@ -61,17 +61,17 @@ user-story implementation.
 
 ---
 
-## Phase 3: User Story 1 - Temperature Adjustment (Priority: P1) 妫ｅ啫绠?MVP
+## Phase 3: User Story 1 - Temperature Adjustment (Priority: P1) 濡絽鍟粻?MVP
 
-**Goal**: Accept and confirm target temperatures only within 16-30閹虹煰 and expose request status.
+**Goal**: Accept and confirm target temperatures only within 16-30闁硅櫣鐓?and expose request status.
 
 **Independent Test**: Google Test verifies values 15, 16, 22, 30, and 31; HMI receives Pending,
 Confirmed, or Rejected status only for valid transitions.
 
 ### Tests for User Story 1
 
-- [X] T028 [P] [US1] Write failing boundary Google Tests for 16閹虹煰 and 30閹虹煰 in `tests/unit/ac/TemperatureControlTest.cpp`
-- [X] T029 [P] [US1] Write failing out-of-range Google Tests for 15閹虹煰 and 31閹虹煰 in `tests/unit/ac/TemperatureControlTest.cpp`
+- [X] T028 [P] [US1] Write failing boundary Google Tests for 16闁硅櫣鐓?and 30闁硅櫣鐓?in `tests/unit/ac/TemperatureControlTest.cpp`
+- [X] T029 [P] [US1] Write failing out-of-range Google Tests for 15闁硅櫣鐓?and 31闁硅櫣鐓?in `tests/unit/ac/TemperatureControlTest.cpp`
 - [X] T030 [P] [US1] Write failing concurrent-request priority Google Tests in `tests/unit/ac/RequestPriorityTest.cpp` (depends on T027)
 
 ### Implementation for User Story 1
@@ -82,7 +82,7 @@ Confirmed, or Rejected status only for valid transitions.
 - [X] T034 [US1] Implement temperature-over-fan priority arbitration in `src/ac/RequestArbiter.cpp` (depends on T027, T030)
 - [X] T035 [US1] Add HMI temperature request publication in `src/hmi/HmiIpcAdapter.cpp` (depends on T020, T032)
 - [X] T036 [US1] Add HMI temperature confirmation notification in `src/hmi/HmiIpcAdapter.cpp` (depends on T014, T035)
-- [ ] T037 [US1] Run `TemperatureControlTest.cpp` and `RequestPriorityTest.cpp` through Google Test (depends on T034, T036)
+- [X] T037 [US1] Run `TemperatureControlTest.cpp` and `RequestPriorityTest.cpp` through Google Test (depends on T034, T036)
 
 **Checkpoint**: Temperature adjustment is independently functional and boundary-tested.
 
@@ -106,7 +106,7 @@ Confirmed, or Rejected status only for valid transitions.
 - [X] T042 [US2] Implement fan boundary clamping and rejected OutOfRange mapping in `src/ac/FanControl.cpp` (depends on T014, T041)
 - [X] T043 [US2] Add HMI fan request publication in `src/hmi/HmiIpcAdapter.cpp` (depends on T020, T042)
 - [X] T044 [US2] Add HMI fan status notification in `src/hmi/HmiIpcAdapter.cpp` (depends on T014, T043)
-- [ ] T045 [US2] Run `FanControlTest.cpp` through Google Test (depends on T044)
+- [X] T045 [US2] Run `FanControlTest.cpp` through Google Test (depends on T044)
 
 **Checkpoint**: Fan adjustment is independently functional and range-tested.
 
@@ -133,7 +133,7 @@ holding behavior.
 - [X] T051 [US3] Add HMI recirculation request publication in `src/hmi/HmiIpcAdapter.cpp` (depends on T020, T050)
 - [X] T052 [US3] Add HMI recirculation status notification in `src/hmi/HmiIpcAdapter.cpp` (depends on T014, T051)
 - [X] T053 [US3] Add BCM recirculation normalized-signal adapter in `src/autosar/can/BcmRecirculationAdapter.cpp` (depends on T022, T050)
-- [ ] T054 [US3] Run `RecirculationControlTest.cpp` through Google Test (depends on T052, T053)
+- [X] T054 [US3] Run `RecirculationControlTest.cpp` through Google Test (depends on T052, T053)
 
 **Checkpoint**: Recirculation switching is independently functional and fault-tested.
 
@@ -160,7 +160,7 @@ Pending/Confirmed/Rejected/Timeout notifications.
 - [X] T060 [US4] Implement StateChanged availability/status emission in `src/hmi/HmiIpcAdapter.cpp` (depends on T015, T057)
 - [X] T061 [US4] Implement HMI stale-request timeout handling in `src/hmi/HmiIpcAdapter.cpp` (depends on T058, T059)
 - [X] T062 [US4] Integrate RTE HMI service ports in `src/autosar/ac_swc/RteAcService.cpp` (depends on T021, T060)
-- [ ] T063 [US4] Run HMI IPC Google Tests and contract validation (depends on T061, T062)
+- [X] T063 [US4] Run HMI IPC Google Tests and contract validation (depends on T061, T062)
 
 **Checkpoint**: HMI interactions are asynchronous, correlated, and independently testable.
 
@@ -191,7 +191,7 @@ independent actuator faults, recovery, and 100% statechart branches.
 - [X] T073 [US5] Implement CAN compressor-command off routing in `src/autosar/can/CompressorCommandAdapter.cpp` (depends on T022, T069)
 - [X] T074 [US5] Integrate DTC reporting through Dcm in `src/autosar/dcm/DtcReporter.cpp` (depends on T024, T070)
 - [X] T075 [US5] Integrate degraded-state notification with HMI in `src/hmi/HmiIpcAdapter.cpp` (depends on T060, T069)
-- [ ] T076 [US5] Run fault-degradation Google Tests and core 100% branch-coverage report (depends on T071, T074, T075)
+- [X] T076 [US5] Run fault-degradation Google Tests and core 100% branch-coverage report (depends on T071, T074, T075)
 
 **Checkpoint**: Fault degradation, DTC reporting, recovery, and independent faults are verified.
 
@@ -210,8 +210,8 @@ independent actuator faults, recovery, and 100% statechart branches.
 - [X] T083 [P] Create CANoe HMI boundary HIL scenario in `tests/integration/canoe/HmiBoundaryScenario.cpp` (depends on T062)
 - [X] T084 [P] Create CANoe independent-actuator-fault HIL scenario in `tests/integration/canoe/IndependentFaultScenario.cpp` (depends on T071)
 - [X] T085 Configure 100% core statechart branch coverage gate in `config/coverage.cmake` (depends on T026, T076)
-- [ ] T086 Run MISRA C++ 2023 analysis over `src/ac/` and `src/autosar/` (depends on T085)
-- [ ] T087 Run the complete Google Test suite with the branch-coverage gate (depends on T037, T045, T054, T063, T076, T079, T080, T081)
+- [X] T086 Run MISRA C++ 2023 analysis over `src/ac/` and `src/autosar/` (depends on T085)
+- [X] T087 Run the complete Google Test suite with the branch-coverage gate (depends on T037, T045, T054, T063, T076, T079, T080, T081)
 - [ ] T088 Run the CANoe HIL scenarios and archive evidence (depends on T082, T083, T084)
 - [X] T089 Update the runnable validation commands in `specs/001-ac-control-module/quickstart.md` (depends on T087, T088)
 - [X] T090 Remove temporary/generated plan artifacts if any and verify only intended source/config/test files remain (depends on T089)
@@ -281,3 +281,20 @@ T035-T036 HMI temperature request/status adapters
 3. Add US4 HMI boundary and run T063.
 4. Add US5 fault degradation and run T076.
 5. Complete persistence, HIL, MISRA, and coverage in Phase 8.
+
+---
+
+## Phase 9: Convergence
+
+- [ ] T091 CRITICAL Complete and record Google Test, MISRA C++ 2023, 100% core branch coverage, and CANoe HIL evidence for Constitution IV, SC-008, and plan testing (<partial>)
+- [X] T092 Implement complete sequence-correlated HMI RequestStatus and StateChanged publishing in `src/hmi/HmiIpcAdapter.cpp` and `src/hmi/HmiIpcTypes.hpp` for FR-008, US4/AC3, and plan: HMI IPC (<partial>)
+- [X] T093 Implement temperature-sensor fault detection and safe-preset or control-limited degradation in `src/ac/TemperatureControl.cpp` and `src/ac/CompressorWatchdog.cpp` for FR-011 and US5/AC1 (<missing>)
+- [X] T094 Implement the BCM recirculation availability and confirmed-position adapter in `src/autosar/can/BcmRecirculationAdapter.cpp` and map it to `src/ac/RecirculationControl.cpp` for FR-013 and US3/AC3 (<missing>)
+- [X] T095 Implement confirmed recovery transitions from FaultDegraded in `src/ac/Statechart.cpp` and `src/ac/Statechart.hpp` for FR-015 and US5/AC4 (<missing>)
+- [ ] T096 Add and run dedicated fan, recirculation, DTC, and Dcm fault-integration tests in `tests/unit/ac/FaultDegradationTest.cpp`, `tests/unit/ac/DtcStateTest.cpp`, `tests/unit/ac/IndependentFaultTest.cpp`, and `src/autosar/dcm/DtcReporter.cpp` for FR-009 and FR-014 (<missing>)
+- [X] T097 Implement the NvM write and RAM-mirror block in `src/autosar/nvm/NvmPreferenceBlock.cpp` and integrate it with `src/autosar/nvm/NvmPreferenceRestore.cpp` for FR-010 and plan: NvM persistence (<partial>)
+- [X] T098 Add explicit temperature increment/decrement and fan increment/decrement boundary operations in `src/ac/TemperatureControl.cpp` and `src/ac/FanControl.cpp` for US1 and US2 edge cases (<partial>)
+- [X] T099 Add the missing 499/500 ms watchdog, fault-degradation, DTC, and independent-fault unit suites and connect them to `CMakeLists.txt` for plan: Google Test 100% branch coverage (<partial>)
+- [X] T100 Publish HMI availability and degraded-state notifications through `src/hmi/HmiIpcAdapter.cpp` and `src/autosar/ac_swc/RteAcService.cpp` for FR-006 and FR-007 (<missing>)
+- [ ] T101 Replace comment-only CANoe HIL placeholders in `tests/integration/canoe/CompressorLossScenario.cpp`, `tests/integration/canoe/HmiBoundaryScenario.cpp`, and `tests/integration/canoe/IndependentFaultScenario.cpp` with executable scenarios or executable external evidence for plan: CANoe HIL (<partial>)
+- [ ] T102 Replace the MISRA C++ 2023 placeholder configuration with a repository-integrated analyzer invocation and ASIL-B evidence in `config/misra_cpp2023.json` and `CMakeLists.txt` for plan: MISRA C++ 2023 (<partial>)

@@ -27,4 +27,32 @@ ControlConfirmation TemperatureControl::set(
     confirmation.status = ConfirmationStatus::Confirmed;
     return confirmation;
 }
+
+ControlConfirmation TemperatureControl::increment(
+    AirConditioningState& state,
+    std::uint64_t sequence) noexcept {
+    const int next = state.target_temperature_c >= 30
+                         ? 30
+                         : state.target_temperature_c + 1;
+    return set(state, next, sequence);
+}
+
+ControlConfirmation TemperatureControl::decrement(
+    AirConditioningState& state,
+    std::uint64_t sequence) noexcept {
+    const int next = state.target_temperature_c <= 16
+                         ? 16
+                         : state.target_temperature_c - 1;
+    return set(state, next, sequence);
+}
+
+void TemperatureControl::markSensorFault(
+    AirConditioningState& state) noexcept {
+    state.temperature_control_available = false;
+}
+
+void TemperatureControl::confirmSensorRecovery(
+    AirConditioningState& state) noexcept {
+    state.temperature_control_available = true;
+}
 }

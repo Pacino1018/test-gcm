@@ -42,6 +42,18 @@ bool Statechart::enterFaultDegraded() noexcept {
     return true;
 }
 
+bool Statechart::confirmRecovery(OperatingMode recovery_mode) noexcept {
+    if (state_.operating_mode != OperatingMode::FaultDegraded) {
+        return false;
+    }
+    if (recovery_mode == OperatingMode::FaultDegraded) {
+        return false;
+    }
+    state_.operating_mode = recovery_mode;
+    state_.active_dtcs.erase("C100_COMPR_FEEDBACK_LOST");
+    return true;
+}
+
 OperatingMode Statechart::mode() const noexcept {
     return state_.operating_mode;
 }

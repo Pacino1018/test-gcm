@@ -36,3 +36,12 @@ TEST(IndependentFaultTest, FaultsRemainIndependent) {
     EXPECT_TRUE(state.temperature_control_available);
     EXPECT_TRUE(state.recirculation_control_available);
 }
+
+TEST(StatechartTest, FaultDegradationRequiresConfirmedRecovery) {
+    AirConditioningState state;
+    Statechart statechart(state);
+    FaultDegradation::enter(statechart);
+    EXPECT_FALSE(statechart.confirmRecovery(OperatingMode::FaultDegraded));
+    EXPECT_TRUE(statechart.confirmRecovery(OperatingMode::Auto));
+    EXPECT_EQ(OperatingMode::Auto, statechart.mode());
+}

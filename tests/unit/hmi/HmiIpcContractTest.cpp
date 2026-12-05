@@ -24,3 +24,21 @@ TEST(HmiIpcContractTest, PendingStatusTimesOutAfterDeadline) {
     EXPECT_FALSE(HmiIpcAdapter::isTimeout(confirmation, 500, 500));
     EXPECT_TRUE(HmiIpcAdapter::isTimeout(confirmation, 501, 500));
 }
+
+TEST(HmiIpcContractTest, PublishesCorrelatedRequestAndStateNotifications) {
+    ControlConfirmation confirmation;
+    confirmation.sequence_id = 77;
+    confirmation.status = ConfirmationStatus::Confirmed;
+    confirmation.confirmed_value = 24;
+
+    HmiRequestStatus request_status =
+        HmiIpcAdapter::makeRequestStatus(confirmation);
+    EXPECT_EQ(77U, request_status.confirmation.sequence_id);
+    EXPECT_EQ(ConfirmationStatus::Confirmed,
+              request_status.confirmation.status);
+
+    AirConditioningState state;
+    state.fan_control_available = false;
+    HmiStateChanged changed = HmiIpcAdapter::makeStateChanged(state);
+    EXPECT_FALSE(changed.state.fan_control_available);
+}

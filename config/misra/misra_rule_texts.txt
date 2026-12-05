@@ -1,0 +1,8 @@
+Rule 10.1
+The value of an object with essentially enumerated type shall not be assigned to an object of unrelated essentially enumerated type.
+
+Rule 11.1
+Implicit conversions shall not be performed from a pointer type to a void pointer type.
+
+Rule 11.2
+Implicit conversions shall not be performed from a pointer type to a greater size type.
